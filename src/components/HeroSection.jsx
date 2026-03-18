@@ -8,7 +8,7 @@ import { SplineScene } from '@/components/ui/splite'
 import { AnimatedThemeToggle } from '@/components/ui/animated-theme-toggle'
 
 const tags = ['Apps', 'Sistemas internos', 'Automação', 'IA aplicada', 'Integrações']
-const projectContactLink = 'https://w.app/juansouza'
+const projectContactLink = 'https://api.whatsapp.com/send?phone=5511980461548&text=Oi%20Juan!%20Vim%20pelo%20seu%20site%20e%20gostaria%20de%20desenvolver%20um%20projeto.%20Posso%20te%20passar%20mais%20detalhes%20para%20avaliarmos?'
 
 const HeroSection = () => {
   const heroRef = useRef(null)

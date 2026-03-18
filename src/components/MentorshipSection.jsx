@@ -40,7 +40,7 @@ const features = [
   "Carreira em tecnologia",
 ];
 const schedulingLink = "https://calendar.app.google/wHsGVKKCMrzWTFGk7";
-const mentorshipContactLink = "https://w.app/juansouza-mentoria";
+const mentorshipContactLink = "https://api.whatsapp.com/send?phone=5511980461548&text=Oi%20Juan!%20Vim%20pelo%20seu%20site%20e%20tenho%20interesse%20em%20mentoria.";
 
 const MentorshipSection = () => {
   const sectionRef = useRef(null);
