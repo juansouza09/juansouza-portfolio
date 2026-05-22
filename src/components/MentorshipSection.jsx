@@ -1,8 +1,7 @@
 import { useRef } from "react";
-import { motion, useInView, useScroll, useTransform } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import {
   ArrowRight,
-  ExternalLink,
   Sparkles,
   Send,
   Star,
@@ -16,27 +15,28 @@ import mentorImage from "../assets/juan-image.webp";
 const benefits = [
   {
     icon: Users,
-    title: "Sessões 1:1",
-    description: "Mentoria personalizada focada nos seus objetivos e desafios.",
+    title: "Troca prática",
+    description: "Conversas objetivas baseadas em contexto real de produto, engenharia e operação.",
   },
   {
     icon: Award,
-    title: "Experiência Real",
-    description: "Aprendizado com casos práticos e projetos reais do mercado.",
+    title: "Casos reais",
+    description: "Aprendizado com sistemas em produção, automações, integrações e decisões técnicas de negócio.",
   },
   {
     icon: Sparkles,
-    title: "Crescimento Acelerado",
-    description: "Direcionamento técnico para reduzir tentativa e erro.",
+    title: "Clareza de execução",
+    description: "Direcionamento para reduzir ruído, priorizar melhor e sair com próximos passos concretos.",
   },
 ];
 
 const features = [
   "Desenvolvimento de produtos digitais",
-  "Design thinking e UX/UI",
-  "Estratégia de tecnologia",
-  "Automação e IA",
-  "Gestão de projetos tech",
+  "Full Stack Development",
+  "IA aplicada e automação",
+  "Arquitetura de software",
+  "Cloud e integrações",
+  "Mobile e experiência do usuário",
   "Carreira em tecnologia",
 ];
 const schedulingLink = "https://calendar.app.google/wHsGVKKCMrzWTFGk7";
@@ -44,15 +44,7 @@ const mentorshipContactLink = "https://api.whatsapp.com/send?phone=5511980461548
 
 const MentorshipSection = () => {
   const sectionRef = useRef(null);
-  const isInView = useInView(sectionRef, { once: false, amount: 0.1 });
-
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start end", "end start"],
-  });
-
-  const y1 = useTransform(scrollYProgress, [0, 1], [0, -40]);
-  const y2 = useTransform(scrollYProgress, [0, 1], [0, 40]);
+  const isInView = useInView(sectionRef, { once: true, amount: 0.12 });
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -78,16 +70,10 @@ const MentorshipSection = () => {
     <section
       id="mentorship"
       ref={sectionRef}
-      className="relative w-full overflow-hidden bg-background px-6 py-24 lg:px-8"
+      className="deferred-section relative w-full overflow-hidden bg-background px-6 py-24 lg:px-8"
     >
-      <motion.div
-        className="absolute left-20 top-32 h-80 w-80 rounded-full bg-primary/5 blur-xl md:blur-3xl"
-        style={{ y: y1 }}
-      />
-      <motion.div
-        className="absolute bottom-32 right-20 h-96 w-96 rounded-full bg-primary/10 blur-xl md:blur-3xl"
-        style={{ y: y2 }}
-      />
+      <div className="absolute left-20 top-32 h-80 w-80 rounded-full bg-primary/5 blur-xl md:blur-3xl" />
+      <div className="absolute bottom-32 right-20 h-96 w-96 rounded-full bg-primary/10 blur-xl md:blur-3xl" />
 
       <motion.div
         className="relative z-10 mx-auto w-full max-w-6xl"
@@ -106,7 +92,7 @@ const MentorshipSection = () => {
             Mentoria
           </motion.span>
           <h2 className="font-display text-3xl font-medium leading-tight lg:text-5xl">
-            Acelere sua jornada
+            Frente complementar de atuação
           </h2>
           <motion.div
             className="mt-5 h-1 bg-primary"
@@ -120,16 +106,16 @@ const MentorshipSection = () => {
           className="mx-auto mb-16 max-w-2xl text-center text-base text-muted-foreground"
           variants={itemVariants}
         >
-          Compartilho experiência em produto, design e tecnologia para ajudar profissionais a evoluírem com clareza.
+          Compartilho experiência prática em produto, engenharia, IA aplicada, automação e carreira para ajudar profissionais a evoluírem com mais clareza e execução.
         </motion.p>
 
         <div className="mb-16 grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
           <motion.div variants={itemVariants}>
             <div className="space-y-6">
               <div className="space-y-4">
-                <h3 className="text-2xl font-semibold">Por que mentoria?</h3>
+                <h3 className="text-2xl font-semibold">Como contribuo</h3>
                 <p className="leading-relaxed text-muted-foreground">
-                  Orientação prática para evolução técnica, decisões de produto e posicionamento de carreira com foco em execução real.
+                  Não é minha atuação principal, mas uma frente complementar para compartilhar repertório prático sobre construção de produtos digitais, decisões técnicas e evolução profissional.
                 </p>
               </div>
 
@@ -178,7 +164,14 @@ const MentorshipSection = () => {
             <div className="relative">
               <div className="absolute -inset-4 rounded-3xl bg-gradient-to-r from-primary/20 via-primary/10 to-primary/20 blur-lg md:blur-2xl" />
               <div className="relative overflow-hidden rounded-3xl border border-border shadow-lg md:shadow-2xl">
-                <img src={mentorImage} alt="Juan Souza" className="h-[500px] w-full object-cover" />
+                <img
+                  src={mentorImage}
+                  alt="Juan Souza"
+                  className="h-[500px] w-full object-cover"
+                  loading="lazy"
+                  decoding="async"
+                  sizes="(min-width: 1024px) 50vw, 100vw"
+                />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />
                 <div className="absolute bottom-0 left-0 right-0 p-8">
                   <h3 className="text-2xl font-semibold text-white">Juan Souza</h3>
@@ -188,7 +181,7 @@ const MentorshipSection = () => {
                       +4 anos de experiência
                     </span>
                     <span className="rounded-full bg-white/10 px-3 py-1 text-sm text-white backdrop-blur-none md:backdrop-blur-sm">
-                      Produto, IA e Mobile
+                      Full Stack, IA, Automação e Cloud
                     </span>
                   </div>
                 </div>
@@ -201,19 +194,25 @@ const MentorshipSection = () => {
           variants={itemVariants}
           className="rounded-3xl border border-border bg-card/70 p-8 text-center"
         >
-          <h3 className="text-xl font-semibold">Pronto para o próximo passo?</h3>
+          <h3 className="text-xl font-semibold">Juan Souza</h3>
+          <p className="mt-2 font-medium text-foreground">Software Engineer</p>
+          <p className="mt-2 text-sm text-muted-foreground">+4 anos de experiência</p>
+          <p className="mt-1 text-sm text-muted-foreground">Full Stack, IA, Automação e Cloud</p>
           <p className="mx-auto mt-3 max-w-2xl text-muted-foreground">
-            Faça uma sessão inicial e alinhamos metas, plano de evolução e execução.
+            Pronto para construir soluções digitais mais inteligentes, estáveis e conectadas ao negócio?
           </p>
           <div className="mt-6 flex flex-col justify-center gap-4 sm:flex-row">
             <Button
               variant="outline"
               size="lg"
               className="group"
-              onClick={() => window.open(schedulingLink, "_blank", "noopener,noreferrer")}
+              onClick={() => {
+                const portfolioSection = document.querySelector("#portfolio");
+                portfolioSection?.scrollIntoView({ behavior: "smooth", block: "start" });
+              }}
             >
-              Ver disponibilidade
-              <ExternalLink className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              Ver projetos
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Button>
             <Button
               size="lg"

@@ -1,50 +1,60 @@
 import { useRef } from "react";
-import { motion, useInView, useScroll, useTransform } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import { Briefcase, Calendar, CheckCircle2, MapPin } from "lucide-react";
 
 const experiences = [
   {
-    company: "Clube Rincão",
-    role: "Engenheiro de Software",
-    location: "Brasil",
-    period: "Jan 2025 - Atual",
-    description:
-      "Assumi uma frente ampla de evolução digital, unindo experiência do usuário, operação, automação e fluxos reais de acesso e atendimento.",
-    tags: ["Web", "QR Code", "WhatsApp API", "IA", "Operação"],
-    highlights: [
-      "Manutenção do site principal e desenvolvimento de novas funcionalidades.",
-      "Criação do sistema de acesso ao parque com QR Code nos ingressos.",
-      "Desenvolvimento de app para validar ingressos e visualizar pessoas no parque.",
-      "Implementação de bot com IA no WhatsApp e envio de ingressos por WhatsApp.",
-    ],
-  },
-  {
     company: "Brevia",
-    role: "Engenheiro de Software",
+    role: "Software Engineer",
     location: "Brasil",
-    period: "Jan 2025 - Atual",
+    period: "Set 2024 - Atual",
     description:
-      "Projetos focados em presença digital, continuidade técnica e reorganização de infraestrutura sem interromper a operação existente.",
-    tags: ["Web", "Hospedagem", "Manutenção", "Continuidade"],
+      "Atuo como Software Engineer na Brevia, participando da criação, evolução e sustentação de soluções digitais para clientes de diferentes segmentos. Minha atuação combina desenvolvimento web, mobile, automações, integrações, infraestrutura e IA aplicada para resolver problemas reais de operação, presença digital e continuidade técnica.",
+    tags: [
+      "Web",
+      "Full Stack",
+      "IA aplicada",
+      "Automação",
+      "WhatsApp API",
+      "Cloud",
+      "Integrações",
+      "Manutenção",
+      "Operação",
+    ],
     highlights: [
-      "Atuação no site BPH.",
-      "Atuação no site da Abiquifi e no site do dicionário.",
-      "Manutenção contínua e evolução dos projetos já em uso.",
+      "Evolução de soluções digitais para diferentes clientes e segmentos.",
+      "Atuação no ecossistema digital do Clube Rincão, incluindo site, QR Code, app de validação, WhatsApp/e-mail e bot com IA.",
+      "Manutenção e evolução dos projetos BPH, Santa Rocha, Abiquifi e Dicionário.",
+      "Sustentação de sistemas em produção com foco em estabilidade, continuidade e melhoria técnica.",
+      "Apoio em integrações, hospedagem, infraestrutura, automações e modernização de sistemas.",
     ],
   },
   {
     company: "Questione.ai",
-    role: "Engenheiro de Software",
+    role: "Software Engineer",
     location: "São Paulo, Brasil",
     period: "Jun 2023 - Dez 2024",
     description:
-      "Atuação em produto com IA aplicada, combinando experiência, tecnologia e evolução contínua em uma startup orientada a aprendizado.",
-    tags: ["Flutter", "OpenAI", "React.js", "Express.js"],
+      "Atuei como Software Engineer na Questione.ai, uma startup de educação com IA, contribuindo para a construção e evolução de produtos digitais voltados para aprendizado, automação, análise de dados e experiência do usuário.",
+    tags: [
+      "Flutter",
+      "OpenAI",
+      "Firebase",
+      "WebSocket",
+      "React.js",
+      "Express.js",
+      "Azure",
+      "Produto",
+      "IA aplicada",
+    ],
     highlights: [
-      "Responsável pelo desenvolvimento do Morf, assistente de estudos integrado à IA generativa da OpenAI.",
-      "Uso de tecnologias como Bloc, WebSocket, Firebase Auth, Storage, Firestore, Remote Config, Analytics e Codemagic CI/CD.",
-      "Evolução contínua de um produto real durante seu ciclo ativo, com foco em experiência e estabilidade.",
-      "Desenvolvimento de CRM com frontend em HTML, CSS e JavaScript e backend em Node.js com Express.",
+      "Desenvolvimento do Morf, assistente de estudos com IA generativa da OpenAI.",
+      "Desenvolvimento mobile com Flutter, Bloc, Firebase Auth, Firestore, Storage, Remote Config e Analytics.",
+      "Implementação de comunicação em tempo real com WebSocket.",
+      "Desenvolvimento de CRM interno e sistemas web com React.js, HTML, CSS, JavaScript, Node.js e Express.",
+      "Desenvolvimento do Oráculo, solução de análise de dados com backend Node.js/Express e microsserviços no Azure App Service.",
+      "Configuração e manutenção de pipelines CI/CD com Codemagic.",
+      "Evolução contínua de produtos reais em produção, com foco em experiência, estabilidade e valor para o usuário.",
     ],
   },
   {
@@ -98,30 +108,16 @@ const itemVariants = {
 
 const ExperienceSection = () => {
   const sectionRef = useRef(null);
-  const isInView = useInView(sectionRef, { once: false, amount: 0.1 });
-
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start end", "end start"],
-  });
-
-  const y1 = useTransform(scrollYProgress, [0, 1], [0, -30]);
-  const y2 = useTransform(scrollYProgress, [0, 1], [0, 30]);
+  const isInView = useInView(sectionRef, { once: true, amount: 0.12 });
 
   return (
     <section
       id="experience"
       ref={sectionRef}
-      className="relative w-full overflow-hidden bg-background px-6 py-24 lg:px-8"
+      className="deferred-section relative w-full overflow-hidden bg-background px-6 py-24 lg:px-8"
     >
-      <motion.div
-        className="absolute left-10 top-20 h-72 w-72 rounded-full bg-primary/5 blur-xl md:blur-3xl"
-        style={{ y: y1 }}
-      />
-      <motion.div
-        className="absolute bottom-20 right-10 h-80 w-80 rounded-full bg-primary/10 blur-xl md:blur-3xl"
-        style={{ y: y2 }}
-      />
+      <div className="absolute left-10 top-20 h-72 w-72 rounded-full bg-primary/5 blur-xl md:blur-3xl" />
+      <div className="absolute bottom-20 right-10 h-80 w-80 rounded-full bg-primary/10 blur-xl md:blur-3xl" />
 
       <motion.div
         className="relative z-10 mx-auto w-full max-w-5xl"

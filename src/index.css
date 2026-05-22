@@ -102,6 +102,11 @@
 }
 
 @layer components {
+  .deferred-section {
+    content-visibility: auto;
+    contain-intrinsic-size: 900px;
+  }
+
   .nav-pill {
     @apply px-5 py-2 rounded-full text-sm font-medium transition-all duration-300;
   }
@@ -310,6 +315,12 @@ html.is-animating.is-leaving .transition-main {
 @media (prefers-reduced-motion: reduce) {
   .transition-main {
     transition: none;
+  }
+
+  .ui-anim-letter,
+  .ui-anim-btn-svg,
+  .animate-spotlight {
+    animation: none !important;
   }
 
   html.is-animating.is-leaving .transition-main {

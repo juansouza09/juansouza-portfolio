@@ -53,60 +53,46 @@
   "portfolio": "PORTFOLIO",
   "portfolio-subtitle": "Selected work",
   "project-1-title": "Morf",
-  "project-1-desc": "Study assistant built at Questione.ai with OpenAI generative AI, designed to make learning more accessible, human and engaging.",
+  "project-1-desc": "Study assistant powered by OpenAI generative AI, created to make learning more accessible, interactive and personalized.",
   "project-2-title": "Clube Rincão",
-  "project-2-desc": "A digital ecosystem with website, QR code park access, validation app, WhatsApp automations and AI over conversation data.",
+  "project-2-desc": "Digital ecosystem for park operations, including a website, QR code access, ticket validation app, WhatsApp/email automations and AI applied to customer service.",
   "project-3-title": "Jano",
-  "project-3-desc": "AI financial assistant built to track transactions, goals and connected accounts while simulating the impact of financial decisions in a practical product experience.",
+  "project-3-desc": "AI financial assistant to track transactions, goals, connected accounts and simulate financial decisions while exploring product, automation and intelligence applied to personal finance.",
   "project-4-title": "Lua Station",
   "project-4-desc": "A personal project used to deepen product vision, interface decisions and technical execution outside a traditional briefing.",
   "project-5-title": "Santa Rocha",
-  "project-5-desc": "Santa Rocha's website positions the brand as a premium solution for architects, highlighting exclusive materials, specialized technical support and a high-end visual presentation.",
+  "project-5-desc": "Website with premium positioning for architecture and design, highlighting exclusive materials, high-end visual presentation and a digital experience aligned with the brand.",
   "project-6-title": "BPH",
-  "project-6-desc": "Institutional website for Brazilian Pharma & Health, focused on presenting programs, sector data and the international presence of Brazilian pharma and health companies.",
+  "project-6-desc": "Institutional website for Brazilian Pharma & Health focused on programs, industry data, international presence and institutional communication.",
   "resume": "Resume",
-  "description": "I work across frontend, backend, mobile and UI, using different technologies in each area to build complete products. I move from ideation to production, combining interface, business logic and usability to deliver functional, consistent products.",
+  "description": "I am a Software Engineer with 4+ years of experience building digital products, internal systems, automations and integrations used in the daily operations of companies.",
   "careerPath": "EXPERIENCE",
   "workExperiences": "Experience and ongoing operations",
-  "experience-summary": "A path that mixes large companies, startup work, critical maintenance, digital operations and personal products.",
+  "experience-summary": "A path built across product, operations, applied AI, critical maintenance and the evolution of production systems.",
   "experiences": {
-    "ClubeRincao": {
-      "title": "Software Engineer",
-      "company": "Clube Rincão",
-      "location": "Brazil",
-      "period": "Jan 2025 - Present",
-      "summary": "I took over a broad digital evolution front, connecting user experience, operations, automation and real access and support flows.",
-      "tags": [
-        "Web",
-        "QR Code",
-        "WhatsApp API",
-        "AI",
-        "Operations"
-      ],
-      "responsibilities": [
-        "Website maintenance and development of new features.",
-        "Built the park access system with QR codes on tickets.",
-        "Developed an app to validate tickets and visualize people inside the park.",
-        "Implemented an AI bot on WhatsApp and ticket delivery through WhatsApp."
-      ],
-      "link": "https://www.cluberincao.com.br"
-    },
     "Brevia": {
       "title": "Software Engineer",
       "company": "Brevia",
       "location": "Brazil",
-      "period": "Jan 2025 - Present",
-      "summary": "Projects focused on digital presence, technical continuity and infrastructure reorganization without interrupting ongoing operations.",
+      "period": "Sep 2024 - Present",
+      "summary": "I work as a Software Engineer at Brevia, contributing to the creation, evolution and support of digital solutions for clients across different industries. My work combines web and mobile development, automations, integrations, infrastructure and applied AI to solve real operational, digital presence and technical continuity problems.",
       "tags": [
         "Web",
-        "Hosting",
+        "Full Stack",
+        "Applied AI",
+        "Automation",
+        "WhatsApp API",
+        "Cloud",
+        "Integrations",
         "Maintenance",
-        "Continuity"
+        "Operations"
       ],
       "responsibilities": [
-        "Worked on the BPH website.",
-        "Worked on the Abiquifi website and the dictionary website.",
-        "Keeps ongoing maintenance and evolution of the live projects."
+        "Evolved digital solutions for different clients and business segments.",
+        "Worked on Clube Rincao's digital ecosystem, including the website, QR code flows, validation app, WhatsApp/email automation and an AI bot.",
+        "Maintained and evolved BPH, Santa Rocha, Abiquifi and Dicionario projects.",
+        "Supported production systems with focus on stability, continuity and technical improvement.",
+        "Contributed to integrations, hosting, infrastructure, automations and system modernization."
       ]
     },
     "Questione": {
@@ -114,18 +100,26 @@
       "company": "Questione.ai",
       "location": "São Paulo, Brazil",
       "period": "Jun 2023 - Dec 2024",
-      "summary": "Product work with applied AI, combining experience, technology and continuous evolution in a startup focused on learning.",
+      "summary": "I worked as a Software Engineer at Questione.ai, an AI education startup, contributing to the creation and evolution of digital products focused on learning, automation, data analysis and user experience.",
       "tags": [
         "Flutter",
         "OpenAI",
+        "Firebase",
+        "WebSocket",
         "React.js",
-        "Express.js"
+        "Express.js",
+        "Azure",
+        "Product",
+        "Applied AI"
       ],
       "responsibilities": [
-        "Responsible for Morf, a study assistant integrated with OpenAI generative AI.",
-        "Used Bloc, WebSocket, Firebase Auth, Storage, Firestore, Remote Config, Analytics and Codemagic CI/CD.",
-        "Continuously evolved a real product during its active lifecycle, with focus on experience and stability.",
-        "Built a CRM with HTML, CSS and JavaScript frontend and Node.js with Express backend."
+        "Built Morf, a study assistant powered by OpenAI generative AI.",
+        "Worked on mobile development with Flutter, Bloc, Firebase Auth, Firestore, Storage, Remote Config and Analytics.",
+        "Implemented real-time communication using WebSocket.",
+        "Developed internal CRM and web systems with React.js, HTML, CSS, JavaScript, Node.js and Express.",
+        "Developed Oraculo, a data analysis solution with a Node.js/Express backend and microservices hosted on Azure App Service.",
+        "Configured and maintained CI/CD pipelines with Codemagic.",
+        "Continuously evolved real production products with focus on experience, stability and user value."
       ],
       "link": "https://github.com/juansouza09"
     },
@@ -180,6 +174,6 @@
   },
   "skills": "STACK",
   "skills-subtitle": "Tools and technologies",
-  "skills-description": "The technologies behind my work across product, mobile, web, automation and infrastructure.",
+  "skills-description": "The technologies behind my work across digital products, internal systems, automation, applied AI and infrastructure.",
   "footer-line": "Software engineer"
 }

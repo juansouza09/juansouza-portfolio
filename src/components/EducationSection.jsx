@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { motion, useInView, useScroll, useTransform } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import { Calendar, GraduationCap } from "lucide-react";
 
 const education = [
@@ -39,30 +39,16 @@ const itemVariants = {
 
 const EducationSection = () => {
   const sectionRef = useRef(null);
-  const isInView = useInView(sectionRef, { once: false, amount: 0.1 });
-
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start end", "end start"],
-  });
-
-  const y1 = useTransform(scrollYProgress, [0, 1], [0, -30]);
-  const y2 = useTransform(scrollYProgress, [0, 1], [0, 30]);
+  const isInView = useInView(sectionRef, { once: true, amount: 0.12 });
 
   return (
     <section
       id="education"
       ref={sectionRef}
-      className="relative w-full overflow-hidden bg-background px-6 py-24 lg:px-8"
+      className="deferred-section relative w-full overflow-hidden bg-background px-6 py-24 lg:px-8"
     >
-      <motion.div
-        className="absolute right-10 top-32 h-72 w-72 rounded-full bg-primary/5 blur-xl md:blur-3xl"
-        style={{ y: y1 }}
-      />
-      <motion.div
-        className="absolute bottom-32 left-10 h-80 w-80 rounded-full bg-primary/10 blur-xl md:blur-3xl"
-        style={{ y: y2 }}
-      />
+      <div className="absolute right-10 top-32 h-72 w-72 rounded-full bg-primary/5 blur-xl md:blur-3xl" />
+      <div className="absolute bottom-32 left-10 h-80 w-80 rounded-full bg-primary/10 blur-xl md:blur-3xl" />
 
       <motion.div
         className="relative z-10 mx-auto w-full max-w-5xl"

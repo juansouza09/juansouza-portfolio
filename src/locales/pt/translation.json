@@ -53,79 +53,73 @@
   "portfolio": "PORTFÓLIO",
   "portfolio-subtitle": "Casos selecionados",
   "project-1-title": "Morf",
-  "project-1-desc": "Assistente de estudos desenvolvido na Questione.ai com IA generativa da OpenAI, criado para tornar o aprendizado mais acessível, humano e envolvente.",
+  "project-1-desc": "Assistente de estudos com IA generativa da OpenAI, criado para tornar o aprendizado mais acessível, interativo e personalizado.",
   "project-2-title": "Clube Rincão",
-  "project-2-desc": "Ecossistema digital com site, QR Code para acesso ao parque, app de validação, automações de WhatsApp e inteligência sobre as conversas.",
+  "project-2-desc": "Ecossistema digital para operação de parque, com site, QR Code para acesso, app de validação de ingressos, automações via WhatsApp/e-mail e inteligência aplicada ao atendimento.",
   "project-3-title": "Jano",
-  "project-3-desc": "Assistente financeiro com IA para acompanhar transações, metas, contas conectadas e simular o impacto de decisões financeiras em uma experiência prática de produto.",
+  "project-3-desc": "Assistente financeiro com IA para acompanhar transações, metas, contas conectadas e simular decisões financeiras, explorando produto, automação e inteligência aplicada à vida financeira.",
   "project-4-title": "Lua Station",
   "project-4-desc": "Projeto autoral usado para aprofundar visão de produto, interface e execução técnica fora de um briefing tradicional.",
   "project-5-title": "Santa Rocha",
-  "project-5-desc": "Site da Santa Rocha com posicionamento premium para arquitetos, destacando materiais exclusivos, suporte técnico especializado e uma apresentação visual de alto padrão.",
+  "project-5-desc": "Site com posicionamento premium para arquitetura e design, destacando materiais exclusivos, apresentação visual de alto padrão e experiência digital alinhada à marca.",
   "project-6-title": "BPH",
-  "project-6-desc": "Site institucional da Brazilian Pharma & Health, com foco em apresentar programas, dados setoriais e a presença internacional de empresas brasileiras de pharma e health.",
+  "project-6-desc": "Site institucional da Brazilian Pharma & Health com foco em programas, dados setoriais, presença internacional e comunicação institucional.",
   "resume": "Currículo",
-  "description": "Atuo entre frontend, backend, mobile e UI, usando diferentes tecnologias em cada frente para construir produtos completos. Vou da idealização à produção, unindo interface, regra de negócio e usabilidade para entregar produtos funcionais e consistentes.",
+  "description": "Sou Software Engineer com +4 anos de experiência construindo produtos digitais, sistemas internos, automações e integrações usadas no dia a dia de empresas.",
   "careerPath": "EXPERIÊNCIA",
   "workExperiences": "Experiências e operações em andamento",
-  "experience-summary": "Uma trajetória que mistura empresa grande, startup, manutenção crítica, operação digital e construção de produtos próprios.",
+  "experience-summary": "Trajetória construída entre produto, operação, IA aplicada, manutenção crítica e evolução de sistemas em produção.",
   "experiences": {
-    "ClubeRincao": {
-      "title": "Engenheiro de Software",
-      "company": "Clube Rincão",
+    "Brevia": {
+      "title": "Software Engineer",
+      "company": "Brevia",
       "location": "Brasil",
-      "period": "Jan 2025 - Atual",
-      "summary": "Assumi uma frente ampla de evolução digital, unindo experiência do usuário, operação, automação e fluxos reais de acesso e atendimento.",
+      "period": "Set 2024 - Atual",
+      "summary": "Atuo como Software Engineer na Brevia, participando da criação, evolução e sustentação de soluções digitais para clientes de diferentes segmentos. Minha atuação combina desenvolvimento web, mobile, automações, integrações, infraestrutura e IA aplicada para resolver problemas reais de operação, presença digital e continuidade técnica.",
       "tags": [
         "Web",
-        "QR Code",
+        "Full Stack",
+        "IA aplicada",
+        "Automação",
         "WhatsApp API",
-        "IA",
+        "Cloud",
+        "Integrações",
+        "Manutenção",
         "Operação"
       ],
       "responsibilities": [
-        "Manutenção do site principal e desenvolvimento de novas funcionalidades.",
-        "Criação do sistema de acesso ao parque com QR Code nos ingressos.",
-        "Desenvolvimento de app para validar ingressos e visualizar pessoas no parque.",
-        "Implementação de bot com IA no WhatsApp e envio de ingressos por WhatsApp."
-      ],
-      "link": "https://www.cluberincao.com.br"
-    },
-    "Brevia": {
-      "title": "Engenheiro de Software",
-      "company": "Brevia",
-      "location": "Brasil",
-      "period": "Jan 2025 - Atual",
-      "summary": "Projetos focados em presença digital, continuidade técnica e reorganização de infraestrutura sem interromper a operação existente.",
-      "tags": [
-        "Web",
-        "Hospedagem",
-        "Manutenção",
-        "Continuidade"
-      ],
-      "responsibilities": [
-        "Atuação no site BPH.",
-        "Atuação no site da Abiquifi e no site do dicionário.",
-        "Manutenção contínua e evolução dos projetos já em uso."
+        "Evolução de soluções digitais para diferentes clientes e segmentos.",
+        "Atuação no ecossistema digital do Clube Rincão, incluindo site, QR Code, app de validação, WhatsApp/e-mail e bot com IA.",
+        "Manutenção e evolução dos projetos BPH, Santa Rocha, Abiquifi e Dicionário.",
+        "Sustentação de sistemas em produção com foco em estabilidade, continuidade e melhoria técnica.",
+        "Apoio em integrações, hospedagem, infraestrutura, automações e modernização de sistemas."
       ]
     },
     "Questione": {
-      "title": "Engenheiro de Software",
+      "title": "Software Engineer",
       "company": "Questione.ai",
       "location": "São Paulo, Brasil",
       "period": "Jun 2023 - Dez 2024",
-      "summary": "Atuação em produto com IA aplicada, combinando experiência, tecnologia e evolução contínua em uma startup orientada a aprendizado.",
+      "summary": "Atuei como Software Engineer na Questione.ai, uma startup de educação com IA, contribuindo para a construção e evolução de produtos digitais voltados para aprendizado, automação, análise de dados e experiência do usuário.",
       "tags": [
         "Flutter",
         "OpenAI",
+        "Firebase",
+        "WebSocket",
         "React.js",
-        "Express.js"
+        "Express.js",
+        "Azure",
+        "Produto",
+        "IA aplicada"
       ],
       "responsibilities": [
-        "Responsável pelo desenvolvimento do Morf, assistente de estudos integrado à IA generativa da OpenAI.",
-        "Uso de tecnologias como Bloc, WebSocket, Firebase Auth, Storage, Firestore, Remote Config, Analytics e Codemagic CI/CD.",
-        "Evolução contínua de um produto real durante seu ciclo ativo, com foco em experiência e estabilidade.",
-        "Desenvolvimento de CRM com frontend em HTML, CSS e JavaScript e backend em Node.js com Express."
+        "Desenvolvimento do Morf, assistente de estudos com IA generativa da OpenAI.",
+        "Desenvolvimento mobile com Flutter, Bloc, Firebase Auth, Firestore, Storage, Remote Config e Analytics.",
+        "Implementação de comunicação em tempo real com WebSocket.",
+        "Desenvolvimento de CRM interno e sistemas web com React.js, HTML, CSS, JavaScript, Node.js e Express.",
+        "Desenvolvimento do Oráculo, solução de análise de dados com backend Node.js/Express e microsserviços no Azure App Service.",
+        "Configuração e manutenção de pipelines CI/CD com Codemagic.",
+        "Evolução contínua de produtos reais em produção, com foco em experiência, estabilidade e valor para o usuário."
       ],
       "link": "https://github.com/juansouza09"
     },
@@ -180,6 +174,6 @@
   },
   "skills": "STACK",
   "skills-subtitle": "Ferramentas e tecnologias",
-  "skills-description": "Tecnologias que sustentam meu trabalho entre produto, mobile, web, automação e infraestrutura.",
+  "skills-description": "Tecnologias que sustentam meu trabalho entre produtos digitais, sistemas internos, automação, IA aplicada e infraestrutura.",
   "footer-line": "Software engineer"
 }

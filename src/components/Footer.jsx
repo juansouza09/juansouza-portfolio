@@ -5,7 +5,10 @@ const Footer = () => {
     <footer className="bg-background px-6 py-10 lg:px-8">
       <div className="mx-auto w-full max-w-6xl border-t border-border pt-6 text-sm text-muted-foreground">
         <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-center">
-          <p>Juan Souza — Software Engineer</p>
+          <div>
+            <p>Juan Souza</p>
+            <p className="mt-1">Software Engineer</p>
+          </div>
           <div className="flex items-center gap-4">
             <span>juansouza9.dev@gmail.com</span>
             <span>São Paulo, BR</span>

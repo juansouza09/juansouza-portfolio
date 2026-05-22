@@ -1,6 +1,6 @@
 /* eslint-disable react/prop-types */
 import { useRef } from "react";
-import { motion, useInView, useScroll, useTransform } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import { ExternalLink, Sparkles } from "lucide-react";
 import { cva } from "class-variance-authority";
 import { cn } from "@/lib/utils";
@@ -43,6 +43,8 @@ const ProjectCard = ({ imgSrc, title, tags, description, link, linkText }) => {
           alt={title}
           className="h-full w-full object-cover transition-transform duration-300 ease-in-out md:duration-700 md:group-hover:scale-105"
           loading="lazy"
+          decoding="async"
+          sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
         />
       </div>
 
@@ -85,27 +87,27 @@ const projects = [
   {
     imgSrc: clubeRincaoCarousel,
     title: "Clube Rincão",
-    tags: ["Operação", "WhatsApp"],
+    tags: ["Operação", "QR Code", "WhatsApp", "IA"],
     description:
-      "Ecossistema digital com site, QR Code para acesso ao parque, app de validação, automações de WhatsApp e inteligência sobre as conversas.",
+      "Ecossistema digital para operação de parque, com site, QR Code para acesso, app de validação de ingressos, automações via WhatsApp/e-mail e inteligência aplicada ao atendimento.",
     link: "https://www.cluberincao.com.br/",
-    linkText: "Acesso + atendimento ↗",
+    linkText: "Acesso + operação ↗",
   },
   {
     imgSrc: santaRochaImg,
     title: "Santa Rocha",
-    tags: ["Web", "Design"],
+    tags: ["Web", "Design", "Presença digital"],
     description:
-      "Site com posicionamento premium para arquitetos, destacando materiais exclusivos e uma apresentação visual de alto padrão.",
+      "Site com posicionamento premium para arquitetura e design, destacando materiais exclusivos, apresentação visual de alto padrão e experiência digital alinhada à marca.",
     link: "https://santarocha.design/",
     linkText: "Presença digital ↗",
   },
   {
     imgSrc: bphCarousel,
     title: "BPH",
-    tags: ["Institucional", "Health"],
+    tags: ["Institucional", "Health", "Web"],
     description:
-      "Site institucional da Brazilian Pharma & Health com foco em programas, dados setoriais e presença internacional.",
+      "Site institucional da Brazilian Pharma & Health com foco em programas, dados setoriais, presença internacional e comunicação institucional.",
     link: "https://bph.org.br/",
     linkText: "Presença internacional ↗",
   },
@@ -114,7 +116,7 @@ const projects = [
     title: "Jano",
     tags: ["Projeto pessoal", "IA"],
     description:
-      "Assistente financeiro com IA para acompanhar transações, metas, contas conectadas e simular decisões financeiras.",
+      "Assistente financeiro com IA para acompanhar transações, metas, contas conectadas e simular decisões financeiras, explorando produto, automação e inteligência aplicada à vida financeira.",
     link: "https://jano-web.vercel.app/",
     linkText: "Exploração de produto ↗",
   },
@@ -123,22 +125,14 @@ const projects = [
     title: "Morf",
     tags: ["OpenAI", "Produto"],
     description:
-      "Assistente de estudos com IA generativa da OpenAI, criado para tornar o aprendizado mais acessível, humano e envolvente.",
+      "Assistente de estudos com IA generativa da OpenAI, criado para tornar o aprendizado mais acessível, interativo e personalizado.",
     linkText: "Case de IA ↗",
   },
 ];
 
 const PortfolioSection = () => {
   const sectionRef = useRef(null);
-  const isInView = useInView(sectionRef, { once: false, amount: 0.1 });
-
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start end", "end start"],
-  });
-
-  const y1 = useTransform(scrollYProgress, [0, 1], [0, -50]);
-  const y2 = useTransform(scrollYProgress, [0, 1], [0, 50]);
+  const isInView = useInView(sectionRef, { once: true, amount: 0.12 });
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -164,16 +158,10 @@ const PortfolioSection = () => {
     <section
       id="portfolio"
       ref={sectionRef}
-      className="relative overflow-hidden bg-background px-6 py-24 lg:px-8"
+      className="deferred-section relative overflow-hidden bg-background px-6 py-24 lg:px-8"
     >
-      <motion.div
-        className="absolute left-10 top-20 h-64 w-64 rounded-full bg-primary/5 blur-xl md:blur-3xl"
-        style={{ y: y1 }}
-      />
-      <motion.div
-        className="absolute bottom-20 right-10 h-80 w-80 rounded-full bg-primary/10 blur-xl md:blur-3xl"
-        style={{ y: y2 }}
-      />
+      <div className="absolute left-10 top-20 h-64 w-64 rounded-full bg-primary/5 blur-xl md:blur-3xl" />
+      <div className="absolute bottom-20 right-10 h-80 w-80 rounded-full bg-primary/10 blur-xl md:blur-3xl" />
 
       <motion.div
         className="relative z-10 mx-auto w-full max-w-6xl"
@@ -190,7 +178,7 @@ const PortfolioSection = () => {
             Projetos em destaque
           </h2>
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground lg:text-base">
-            Uma seleção de projetos que combinam design, tecnologia e estratégia para criar experiências digitais memoráveis.
+            Projetos que mostram minha atuação em produtos digitais, presença online, operação, integrações e soluções conectadas ao dia a dia do negócio.
           </p>
           <motion.div
             className="mt-5 h-1 bg-primary"

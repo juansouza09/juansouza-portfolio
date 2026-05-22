@@ -1,6 +1,10 @@
+/* eslint-env node */
 import { defineConfig, searchForWorkspaceRoot } from "vite";
 import react from "@vitejs/plugin-react";
 import path from "path";
+import { fileURLToPath } from "url";
+
+const __dirname = fileURLToPath(new URL(".", import.meta.url));
 
 // https://vite.dev/config/
 export default defineConfig(({ command }) => ({
@@ -17,7 +21,7 @@ export default defineConfig(({ command }) => ({
     port: 5173,
     strictPort: true,
     fs: {
-      allow: [searchForWorkspaceRoot(process.cwd()), "/Users/juansouza/Downloads"],
+      allow: [searchForWorkspaceRoot(__dirname), "/Users/juansouza/Downloads"],
     },
   },
 }));
