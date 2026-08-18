@@ -1,11 +1,11 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
+import { ArrowRight } from 'lucide-react'
 import { Card } from '@/components/ui/card'
 import { Spotlight } from '@/components/ui/spotlight'
 
 const tags = ['Apps', 'Sistemas internos', 'Automação', 'IA aplicada', 'Integrações']
 const projectContactLink = 'https://api.whatsapp.com/send?phone=5511980461548&text=Oi%20Juan!%20Vim%20pelo%20seu%20site%20e%20gostaria%20de%20desenvolver%20um%20projeto.%20Posso%20te%20passar%20mais%20detalhes%20para%20avaliarmos?'
 const TextEffect = lazy(() => import('@/components/ui/text-effect').then((module) => ({ default: module.TextEffect })))
-const AnimatedGenerateButton = lazy(() => import('@/components/ui/animated-generate-button-shadcn-tailwind'))
 const LiquidGlassMenu = lazy(() => import('@/components/ui/liquid-glass-menu').then((module) => ({ default: module.LiquidGlassMenu })))
 const AnimatedThemeToggle = lazy(() => import('@/components/ui/animated-theme-toggle').then((module) => ({ default: module.AnimatedThemeToggle })))
 const SplineScene = lazy(() => import('@/components/ui/splite').then((module) => ({ default: module.SplineScene })))
@@ -35,7 +35,11 @@ const HeroSection = () => {
   const splineLayerRef = useRef(null)
   const [shouldRenderSpline, setShouldRenderSpline] = useState(() => {
     if (typeof window === 'undefined') return false
-    return window.matchMedia('(min-width: 1024px)').matches
+    const connection = navigator.connection
+    const hasLimitedResources =
+      connection?.saveData || (navigator.deviceMemory && navigator.deviceMemory < 4)
+
+    return window.matchMedia('(min-width: 1024px)').matches && !hasLimitedResources
   })
   const [shouldLoadSpline, setShouldLoadSpline] = useState(false)
   const [useStaticHeroEffects, setUseStaticHeroEffects] = useState(() => {
@@ -53,7 +57,10 @@ const HeroSection = () => {
     const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
     const updateSplineVisibility = () => {
       const desktop = mediaQuery.matches
-      const allowHeavyHero = desktop && !reducedMotionQuery.matches
+      const connection = navigator.connection
+      const hasLimitedResources =
+        connection?.saveData || (navigator.deviceMemory && navigator.deviceMemory < 4)
+      const allowHeavyHero = desktop && !reducedMotionQuery.matches && !hasLimitedResources
       setShouldRenderSpline(allowHeavyHero)
       setUseStaticHeroEffects(!allowHeavyHero)
       setUseEnhancedHeroUI(enhancedUiQuery.matches)
@@ -94,9 +101,9 @@ const HeroSection = () => {
     const loadSpline = () => setShouldLoadSpline(true)
 
     if ('requestIdleCallback' in window) {
-      idleId = window.requestIdleCallback(loadSpline, { timeout: 1200 })
+      idleId = window.requestIdleCallback(loadSpline, { timeout: 5000 })
     } else {
-      timeoutId = window.setTimeout(loadSpline, 500)
+      timeoutId = window.setTimeout(loadSpline, 3500)
     }
 
     return () => {
@@ -251,18 +258,25 @@ const HeroSection = () => {
         <div className="pointer-events-none absolute inset-0 z-[4] bg-gradient-to-r from-transparent via-background/25 to-background/55 dark:via-black/22 dark:to-black/52" />
 
         <div className="pointer-events-none relative z-10 flex min-h-[100svh] flex-col p-4 pb-8 sm:p-6 sm:pb-10 lg:p-10">
-          <nav className="pointer-events-auto mb-5 flex items-center gap-2 sm:mb-8">
+          <nav className="pointer-events-auto mb-5 flex items-center gap-2 sm:mb-8 sm:gap-3">
+            <a
+              href="#home"
+              aria-label="Juan Souza — início"
+              className="grid size-10 shrink-0 place-items-center rounded-full border border-border/70 bg-background/75 font-display text-sm font-semibold text-foreground shadow-sm transition-colors hover:border-foreground/40 hover:bg-accent"
+            >
+              JS
+            </a>
             <div className="min-w-0 flex-1">
               {useEnhancedHeroUI ? (
                 <Suspense fallback={null}>
                   <LiquidGlassMenu
                     className="w-full sm:w-auto"
                     items={[
-                      { title: 'Sobre', href: '?section=home#home' },
-                      { title: 'Projetos', href: '?section=portfolio#portfolio' },
-                      { title: 'Experiência', href: '?section=experience#experience' },
-                      { title: 'Educação', href: '?section=education#education' },
-                      { title: 'Mentoria', href: '?section=mentorship#mentorship' },
+                      { title: 'Sobre', href: '#home' },
+                      { title: 'Projetos', href: '#portfolio' },
+                      { title: 'Experiência', href: '#experience' },
+                      { title: 'Educação', href: '#education' },
+                      { title: 'Mentoria', href: '#mentorship' },
                     ]}
                   />
                 </Suspense>
@@ -291,9 +305,15 @@ const HeroSection = () => {
 
           <div className="pointer-events-none mt-4 w-[92%] max-w-[22rem] sm:mt-10 sm:w-auto sm:max-w-3xl md:mt-24 lg:mt-24">
             <div className="mb-6 sm:mb-8">
-              <p className="text-[11px] font-medium uppercase tracking-widest text-muted-foreground sm:text-xs">
-                Juan Souza - Software Engineer
-              </p>
+              <div className="flex items-center gap-3 text-foreground">
+                <p className="text-sm font-semibold uppercase tracking-[0.18em] sm:text-base">
+                  Juan Souza
+                </p>
+                <span className="h-px w-8 bg-border" aria-hidden="true" />
+                <p className="text-[10px] font-medium uppercase tracking-[0.16em] text-muted-foreground sm:text-xs">
+                  Software Engineer
+                </p>
+              </div>
             </div>
 
             <div className="my-[10px]">
@@ -354,33 +374,15 @@ const HeroSection = () => {
             >
               Explorar projetos
             </a>
-            {useEnhancedHeroUI ? (
-              <Suspense fallback={null}>
-                <AnimatedGenerateButton
-                  className="w-full sm:w-auto"
-                  buttonClassName="h-[42px] w-full rounded-2xl border-border/80 bg-card/80 px-5 text-sm font-medium text-foreground shadow-none backdrop-blur-none md:shadow-sm md:backdrop-blur-sm hover:border-primary/60 hover:bg-accent sm:w-auto dark:border-white/35 dark:bg-transparent dark:text-white dark:hover:border-white dark:hover:bg-white/10"
-                  labelIdle="Conversar sobre um projeto"
-                  labelActive="Abrindo contato"
-                  ariaLabel="Conversar sobre um projeto"
-                  minimal
-                  showIcon={false}
-                  clickAnimationMs={900}
-                  onClick={() => {
-                    window.open(projectContactLink, '_blank', 'noopener,noreferrer')
-                  }}
-                />
-              </Suspense>
-            ) : (
-              <button
-                type="button"
-                className="inline-flex h-[42px] w-full items-center justify-center rounded-2xl border border-border/80 bg-card/80 px-5 text-sm font-medium text-foreground transition-colors hover:border-primary/60 hover:bg-accent sm:w-auto dark:border-white/35 dark:bg-transparent dark:text-white dark:hover:border-white dark:hover:bg-white/10"
-                onClick={() => {
-                  window.open(projectContactLink, '_blank', 'noopener,noreferrer')
-                }}
-              >
-                Conversar sobre um projeto
-              </button>
-            )}
+            <a
+              href={projectContactLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex h-[42px] w-full items-center justify-center gap-3 rounded-2xl border border-foreground bg-foreground px-5 text-sm font-semibold text-background transition-[transform,background-color] duration-300 hover:-translate-y-0.5 hover:bg-foreground/85 sm:w-auto"
+            >
+              Conversar sobre um projeto
+              <ArrowRight aria-hidden="true" className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
+            </a>
           </div>
 
         </div>

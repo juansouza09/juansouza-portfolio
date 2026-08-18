@@ -114,95 +114,86 @@ const ExperienceSection = () => {
     <section
       id="experience"
       ref={sectionRef}
-      className="deferred-section relative w-full overflow-hidden bg-background px-6 py-24 lg:px-8"
+      className="deferred-section relative w-full overflow-hidden bg-background px-6 py-28 lg:px-8 lg:py-36"
     >
-      <div className="absolute left-10 top-20 h-72 w-72 rounded-full bg-primary/5 blur-xl md:blur-3xl" />
-      <div className="absolute bottom-20 right-10 h-80 w-80 rounded-full bg-primary/10 blur-xl md:blur-3xl" />
-
       <motion.div
-        className="relative z-10 mx-auto w-full max-w-5xl"
+        className="relative z-10 mx-auto w-full max-w-6xl"
         initial="hidden"
         animate={isInView ? "visible" : "hidden"}
         variants={containerVariants}
       >
-        <motion.div className="mb-16 flex flex-col items-center text-center" variants={itemVariants}>
-          <motion.span
-            className="mb-3 flex items-center gap-2 text-xs font-medium uppercase tracking-[0.24em] text-primary"
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-          >
+        <motion.header
+          className="mb-16 grid gap-8 lg:mb-24 lg:grid-cols-[minmax(0,0.72fr)_minmax(0,2fr)] lg:items-end"
+          variants={itemVariants}
+        >
+          <span className="flex items-center gap-2 text-xs font-medium uppercase tracking-[0.24em] text-primary">
             <Briefcase className="h-4 w-4" />
             Experiência
-          </motion.span>
-          <h2 className="font-display text-3xl font-medium leading-tight lg:text-5xl">
+          </span>
+          <h2 className="max-w-3xl font-display text-4xl font-medium leading-[0.98] sm:text-5xl lg:text-7xl">
             Trajetória profissional
           </h2>
-          <motion.div
-            className="mt-5 h-1 bg-primary"
-            initial={{ width: 0 }}
-            animate={{ width: 96 }}
-            transition={{ duration: 1, delay: 0.5 }}
-          />
-        </motion.div>
+        </motion.header>
 
-        <motion.div className="space-y-8" variants={containerVariants}>
-          {experiences.map((exp) => (
+        <motion.div className="border-t border-border" variants={containerVariants}>
+          {experiences.map((exp, index) => (
             <motion.article
               key={`${exp.company}-${exp.period}`}
               variants={itemVariants}
-              className="relative border-l-2 border-border pb-8 pl-8 last:pb-0"
+              className="group grid gap-8 border-b border-border py-10 sm:py-12 lg:grid-cols-[minmax(200px,0.72fr)_minmax(0,2fr)] lg:gap-14"
             >
-              <div className="absolute -left-[9px] top-0 h-4 w-4 rounded-full border-4 border-background bg-primary" />
-
-              <div className="rounded-3xl border border-border bg-card p-6 shadow-sm transition-all duration-300 md:shadow-[0_16px_36px_rgba(17,17,17,0.08)] md:hover:border-primary/20 md:hover:shadow-[0_22px_46px_rgba(17,17,17,0.12)]">
-                <div className="mb-3 flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
-                  <div>
-                    <h3 className="text-xl font-semibold text-foreground">{exp.company}</h3>
-                    <p className="text-lg font-medium text-primary">{exp.role}</p>
+              <div className="lg:pr-8">
+                <span className="mb-8 block text-xs font-semibold tabular-nums tracking-[0.2em] text-muted-foreground/70">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <h3 className="font-body text-2xl font-semibold tracking-tight text-foreground">
+                  {exp.company}
+                </h3>
+                <p className="mt-1 text-base font-medium text-foreground/80">{exp.role}</p>
+                <div className="mt-5 space-y-2 text-xs text-muted-foreground">
+                  <div className="flex items-center gap-2">
+                    <Calendar className="size-3.5" />
+                    <span>{exp.period}</span>
                   </div>
-                  <div className="flex flex-col gap-1 text-sm text-muted-foreground sm:items-end">
-                    <div className="flex items-center gap-1">
-                      <Calendar className="h-3 w-3" />
-                      <span>{exp.period}</span>
-                    </div>
-                    <div className="flex items-center gap-1">
-                      <MapPin className="h-3 w-3" />
-                      <span>{exp.location}</span>
-                    </div>
+                  <div className="flex items-center gap-2">
+                    <MapPin className="size-3.5" />
+                    <span>{exp.location}</span>
                   </div>
                 </div>
+              </div>
 
-                <p className="mb-4 leading-relaxed text-muted-foreground">{exp.description}</p>
+              <div>
+                <p className="max-w-3xl text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
+                  {exp.description}
+                </p>
 
-                <div className="mb-4 flex flex-wrap gap-2">
-                  {exp.tags.map((tag) => (
+                <ul className="mt-8 grid gap-x-10 gap-y-3 sm:grid-cols-2">
+                  {exp.highlights.map((highlight) => (
+                    <li
+                      key={`${exp.company}-${highlight}`}
+                      className="flex items-start gap-3 text-sm leading-relaxed text-foreground/75"
+                    >
+                      <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-foreground/55" />
+                      <span>{highlight}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="mt-9 flex flex-wrap items-center gap-y-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+                  {exp.tags.map((tag, tagIndex) => (
                     <span
                       key={`${exp.company}-${tag}`}
-                      className="rounded-full bg-primary/10 px-3 py-1 text-xs font-medium text-primary"
+                      className={tagIndex < exp.tags.length - 1 ? "mr-3 border-r border-border pr-3" : undefined}
                     >
                       {tag}
                     </span>
                   ))}
                 </div>
-
-                <ul className="space-y-2">
-                  {exp.highlights.map((highlight) => (
-                    <li key={`${exp.company}-${highlight}`} className="flex items-start gap-2 text-sm text-muted-foreground">
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-                      <span>{highlight}</span>
-                    </li>
-                  ))}
-                </ul>
               </div>
             </motion.article>
           ))}
         </motion.div>
       </motion.div>
-
-      <div className="pointer-events-none absolute -top-28 inset-x-0 w-full opacity-20">
-        <div className="absolute left-1/2 h-64 w-2/3 -translate-x-1/2 rounded-full bg-primary/20 blur-xl md:blur-3xl" />
-      </div>
     </section>
   );
 };

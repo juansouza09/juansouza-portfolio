@@ -1,4 +1,18 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap');
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 300 600;
+  font-display: swap;
+  src: url('./assets/fonts/inter-latin.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('./assets/fonts/playfair-display-latin.woff2') format('woff2');
+}
 
 @tailwind base;
 @tailwind components;
@@ -131,27 +145,52 @@
     background: var(--gradient-orange);
   }
 
-  .hero-carousel-track {
-    width: max-content;
+  .portfolio-carousel-viewport {
+    width: 100%;
+    overflow: hidden;
+    padding-block: 1.5rem 2rem;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%);
+  }
+
+  .portfolio-carousel-viewport--manual {
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .portfolio-carousel-viewport--manual::-webkit-scrollbar {
+    display: none;
+  }
+
+  .portfolio-carousel-track,
+  .portfolio-carousel-group {
     display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    animation: hero-carousel-scroll 18s linear infinite;
+    width: max-content;
+    align-items: stretch;
+    gap: 1.5rem;
+  }
+
+  .portfolio-carousel-track {
     will-change: transform;
   }
 
-  .hero-carousel-track:hover {
-    animation-play-state: paused;
-  }
-}
-
-@keyframes hero-carousel-scroll {
-  from {
-    transform: translateX(0);
+  .portfolio-carousel-viewport--manual .portfolio-carousel-track {
+    will-change: auto;
   }
 
-  to {
-    transform: translateX(calc(-50% - 0.25rem));
+  .portfolio-project-card {
+    width: clamp(280px, 30vw, 420px);
+    scroll-snap-align: start;
+  }
+
+  .portfolio-project-card--linked:hover,
+  .portfolio-project-card--linked:focus-visible {
+    border-color: hsl(var(--primary) / 0.2);
+    box-shadow: 0 22px 46px rgba(17, 17, 17, 0.12);
+    transform: translateY(-4px);
   }
 }
 
@@ -313,6 +352,16 @@ html.is-animating.is-leaving .transition-main {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .portfolio-carousel-track {
+    transform: none !important;
+    will-change: auto;
+  }
+
+  .portfolio-project-card--linked,
+  .portfolio-project-card--linked img {
+    transition-duration: 0.01ms !important;
+  }
+
   .transition-main {
     transition: none;
   }
@@ -475,6 +524,20 @@ html.is-animating.is-leaving .transition-main {
 }
 
 @media (max-width: 767px) {
+  .portfolio-carousel-viewport {
+    padding-inline: 1.5rem;
+    scroll-padding-inline: 1.5rem;
+  }
+
+  .portfolio-carousel-track,
+  .portfolio-carousel-group {
+    gap: 1rem;
+  }
+
+  .portfolio-project-card {
+    width: clamp(280px, calc(100vw - 5.5rem), 420px);
+  }
+
   .ui-anim-btn::before,
   .ui-anim-btn::after {
     display: none;

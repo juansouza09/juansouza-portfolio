@@ -5,6 +5,7 @@ const DeferredSection = ({
   children,
   fallback = null,
   rootMargin = "300px 0px",
+  sectionId,
 }) => {
   const containerRef = useRef(null);
   const [shouldRender, setShouldRender] = useState(false);
@@ -32,7 +33,11 @@ const DeferredSection = ({
     return () => observer.disconnect();
   }, [rootMargin, shouldRender]);
 
-  return <div ref={containerRef}>{shouldRender ? children : fallback}</div>;
+  return (
+    <div ref={containerRef} id={shouldRender ? undefined : sectionId}>
+      {shouldRender ? children : fallback}
+    </div>
+  );
 };
 
 export default DeferredSection;

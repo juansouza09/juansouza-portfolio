@@ -10,7 +10,8 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import mentorImage from "../assets/juan-image.webp";
+import mentorImage480 from "../assets/juan-image-480.webp";
+import mentorImage800 from "../assets/juan-image-800.webp";
 
 const benefits = [
   {
@@ -70,157 +71,131 @@ const MentorshipSection = () => {
     <section
       id="mentorship"
       ref={sectionRef}
-      className="deferred-section relative w-full overflow-hidden bg-background px-6 py-24 lg:px-8"
+      className="deferred-section relative w-full overflow-hidden bg-background px-6 py-28 lg:px-8 lg:py-36"
     >
-      <div className="absolute left-20 top-32 h-80 w-80 rounded-full bg-primary/5 blur-xl md:blur-3xl" />
-      <div className="absolute bottom-32 right-20 h-96 w-96 rounded-full bg-primary/10 blur-xl md:blur-3xl" />
-
       <motion.div
-        className="relative z-10 mx-auto w-full max-w-6xl"
+        className="mx-auto w-full max-w-6xl"
         initial="hidden"
         animate={isInView ? "visible" : "hidden"}
         variants={containerVariants}
       >
-        <motion.div className="mb-16 flex flex-col items-center text-center" variants={itemVariants}>
-          <motion.span
-            className="mb-3 flex items-center gap-2 text-xs font-medium uppercase tracking-[0.24em] text-primary"
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-          >
-            <Star className="h-4 w-4" />
-            Mentoria
-          </motion.span>
-          <h2 className="font-display text-3xl font-medium leading-tight lg:text-5xl">
-            Frente complementar de atuação
-          </h2>
-          <motion.div
-            className="mt-5 h-1 bg-primary"
-            initial={{ width: 0 }}
-            animate={{ width: 96 }}
-            transition={{ duration: 1, delay: 0.5 }}
-          />
-        </motion.div>
-
-        <motion.p
-          className="mx-auto mb-16 max-w-2xl text-center text-base text-muted-foreground"
+        <motion.header
+          className="mb-20 grid gap-8 border-b border-border pb-12 lg:grid-cols-[0.72fr_2fr] lg:items-end"
           variants={itemVariants}
         >
-          Compartilho experiência prática em produto, engenharia, IA aplicada, automação e carreira para ajudar profissionais a evoluírem com mais clareza e execução.
-        </motion.p>
+          <span className="flex items-center gap-2 self-start text-xs font-semibold uppercase tracking-[0.24em] text-primary">
+            <Star className="h-4 w-4" />
+            Mentoria
+          </span>
+          <div>
+            <h2 className="max-w-4xl font-display text-4xl font-medium leading-[0.95] tracking-[-0.035em] sm:text-5xl lg:text-7xl">
+              Mentoria prática para decisões reais
+            </h2>
+            <p className="mt-8 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+              Compartilho experiência prática em produto, engenharia, IA aplicada, automação e carreira para ajudar profissionais a evoluírem com mais clareza e execução.
+            </p>
+          </div>
+        </motion.header>
 
-        <div className="mb-16 grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
+        <div className="grid items-start gap-16 lg:grid-cols-[0.9fr_1.1fr] lg:gap-24">
           <motion.div variants={itemVariants}>
-            <div className="space-y-6">
-              <div className="space-y-4">
-                <h3 className="text-2xl font-semibold">Como contribuo</h3>
-                <p className="leading-relaxed text-muted-foreground">
-                  Não é minha atuação principal, mas uma frente complementar para compartilhar repertório prático sobre construção de produtos digitais, decisões técnicas e evolução profissional.
-                </p>
-              </div>
+            <h3 className="font-body text-2xl font-semibold tracking-tight">Como contribuo</h3>
+            <p className="mt-4 max-w-xl leading-relaxed text-muted-foreground">
+              Uma frente complementar para compartilhar repertório prático sobre construção de produtos digitais, decisões técnicas e evolução profissional.
+            </p>
 
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div className="mt-10 border-t border-border">
                 {benefits.map((benefit) => (
-                  <motion.div
+                  <div
                     key={benefit.title}
-                    className="rounded-2xl border border-border bg-card/70 p-4 transition-colors hover:border-primary/20"
-                    whileHover={{ y: -2 }}
+                    className="grid grid-cols-[auto_1fr] gap-5 border-b border-border py-6"
                   >
-                    <benefit.icon className="mb-3 h-7 w-7 text-primary" />
-                    <h4 className="mb-2 font-semibold">{benefit.title}</h4>
-                    <p className="text-sm text-muted-foreground">{benefit.description}</p>
-                  </motion.div>
+                    <span className="grid size-10 place-items-center border border-border text-primary">
+                      <benefit.icon className="h-5 w-5" />
+                    </span>
+                    <div>
+                      <h4 className="font-body font-semibold">{benefit.title}</h4>
+                      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                        {benefit.description}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+            </div>
+
+            <div className="mt-10">
+              <h4 className="font-body text-sm font-semibold uppercase tracking-[0.18em]">
+                Áreas de especialização
+              </h4>
+              <div className="mt-5 grid grid-cols-1 gap-x-8 gap-y-3 sm:grid-cols-2">
+                {features.map((feature) => (
+                  <div key={feature} className="flex items-start gap-2 text-sm">
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                    <span className="text-muted-foreground">{feature}</span>
+                  </div>
                 ))}
               </div>
+            </div>
 
-              <div className="pt-2">
-                <h4 className="mb-4 font-semibold">Áreas de especialização</h4>
-                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                  {features.map((feature) => (
-                    <div key={feature} className="flex items-center gap-2 text-sm">
-                      <CheckCircle2 className="h-4 w-4 shrink-0 text-primary" />
-                      <span className="text-muted-foreground">{feature}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <motion.div className="pt-4" whileHover={{ scale: 1.01 }}>
-                <Button
-                  size="lg"
-                  className="group w-full sm:w-auto"
-                  onClick={() =>
-                    window.open(schedulingLink, "_blank", "noopener,noreferrer")
-                  }
-                >
+            <div className="mt-10">
+              <Button size="lg" className="group w-full sm:w-auto" asChild>
+                <a href={schedulingLink} target="_blank" rel="noopener noreferrer">
                   Agendar sessão
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                </Button>
-              </motion.div>
+                </a>
+              </Button>
             </div>
           </motion.div>
 
-          <motion.div variants={itemVariants}>
-            <div className="relative">
-              <div className="absolute -inset-4 rounded-3xl bg-gradient-to-r from-primary/20 via-primary/10 to-primary/20 blur-lg md:blur-2xl" />
-              <div className="relative overflow-hidden rounded-3xl border border-border shadow-lg md:shadow-2xl">
-                <img
-                  src={mentorImage}
-                  alt="Juan Souza"
-                  className="h-[500px] w-full object-cover"
-                  loading="lazy"
-                  decoding="async"
-                  sizes="(min-width: 1024px) 50vw, 100vw"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />
-                <div className="absolute bottom-0 left-0 right-0 p-8">
-                  <h3 className="text-2xl font-semibold text-white">Juan Souza</h3>
-                  <p className="mt-1 text-white/80">Software Engineer</p>
-                  <div className="mt-3 flex flex-wrap gap-2">
-                    <span className="rounded-full bg-white/10 px-3 py-1 text-sm text-white backdrop-blur-none md:backdrop-blur-sm">
-                      +4 anos de experiência
-                    </span>
-                    <span className="rounded-full bg-white/10 px-3 py-1 text-sm text-white backdrop-blur-none md:backdrop-blur-sm">
-                      Full Stack, IA, Automação e Cloud
-                    </span>
-                  </div>
+          <motion.figure className="relative lg:sticky lg:top-24" variants={itemVariants}>
+            <div className="relative overflow-hidden border border-border bg-muted">
+              <img
+                src={mentorImage800}
+                srcSet={`${mentorImage480} 480w, ${mentorImage800} 800w`}
+                alt="Juan Souza"
+                className="aspect-[4/5] w-full object-cover object-top grayscale contrast-[1.06]"
+                loading="lazy"
+                decoding="async"
+                sizes="(min-width: 1024px) 52vw, 100vw"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/10 to-transparent" />
+              <figcaption className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-6 p-6 text-white sm:p-8">
+                <div>
+                  <p className="font-body text-2xl font-semibold">Juan Souza</p>
+                  <p className="mt-1 text-sm text-white/70">Software Engineer</p>
                 </div>
-              </div>
+                <span className="border border-white/30 px-3 py-1 text-xs uppercase tracking-[0.14em] text-white/80">
+                  +4 anos
+                </span>
+              </figcaption>
             </div>
-          </motion.div>
+          </motion.figure>
         </div>
 
         <motion.div
           variants={itemVariants}
-          className="rounded-3xl border border-border bg-card/70 p-8 text-center"
+          className="mt-24 grid gap-8 border-y border-border py-12 lg:grid-cols-[1.5fr_1fr] lg:items-center"
         >
-          <h3 className="text-xl font-semibold">Juan Souza</h3>
-          <p className="mt-2 font-medium text-foreground">Software Engineer</p>
-          <p className="mt-2 text-sm text-muted-foreground">+4 anos de experiência</p>
-          <p className="mt-1 text-sm text-muted-foreground">Full Stack, IA, Automação e Cloud</p>
-          <p className="mx-auto mt-3 max-w-2xl text-muted-foreground">
-            Pronto para construir soluções digitais mais inteligentes, estáveis e conectadas ao negócio?
-          </p>
-          <div className="mt-6 flex flex-col justify-center gap-4 sm:flex-row">
-            <Button
-              variant="outline"
-              size="lg"
-              className="group"
-              onClick={() => {
-                const portfolioSection = document.querySelector("#portfolio");
-                portfolioSection?.scrollIntoView({ behavior: "smooth", block: "start" });
-              }}
-            >
-              Ver projetos
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-primary">
+              Próximo passo
+            </p>
+            <h3 className="mt-4 max-w-3xl font-display text-3xl font-medium leading-tight sm:text-4xl">
+              Pronto para construir soluções digitais mais inteligentes, estáveis e conectadas ao negócio?
+            </h3>
+          </div>
+          <div className="flex flex-col gap-3 sm:flex-row lg:justify-end">
+            <Button variant="outline" size="lg" className="group" asChild>
+              <a href="#portfolio">
+                Ver projetos
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </a>
             </Button>
-            <Button
-              size="lg"
-              className="group"
-              onClick={() => window.open(mentorshipContactLink, "_blank", "noopener,noreferrer")}
-            >
-              Entrar em contato
-              <Send className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            <Button size="lg" className="group" asChild>
+              <a href={mentorshipContactLink} target="_blank" rel="noopener noreferrer">
+                Entrar em contato
+                <Send className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </a>
             </Button>
           </div>
         </motion.div>

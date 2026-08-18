@@ -22,22 +22,22 @@ const App = () => {
     <div className="bg-background text-foreground">
       <main className="transition-main">
         <HeroSection />
-        <DeferredSection fallback={<SectionFallback />}>
+        <DeferredSection sectionId="portfolio" fallback={<SectionFallback />}>
           <Suspense fallback={<SectionFallback />}>
             <PortfolioSection />
           </Suspense>
         </DeferredSection>
-        <DeferredSection fallback={<SectionFallback />}>
+        <DeferredSection sectionId="experience" fallback={<SectionFallback />}>
           <Suspense fallback={<SectionFallback />}>
             <ExperienceSection />
           </Suspense>
         </DeferredSection>
-        <DeferredSection fallback={<SectionFallback />}>
+        <DeferredSection sectionId="education" fallback={<SectionFallback />}>
           <Suspense fallback={<SectionFallback />}>
             <EducationSection />
           </Suspense>
         </DeferredSection>
-        <DeferredSection fallback={<SectionFallback />}>
+        <DeferredSection sectionId="mentorship" fallback={<SectionFallback />}>
           <Suspense fallback={<SectionFallback />}>
             <MentorshipSection />
           </Suspense>

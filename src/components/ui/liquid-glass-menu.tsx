@@ -47,6 +47,16 @@ const InternalMenuItem: React.FC<MenuItemProps> = ({
   const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     if (item.href?.startsWith('#')) {
       e.preventDefault()
+
+      const sectionId = item.href.slice(1)
+      const section = document.getElementById(sectionId)
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+      section?.scrollIntoView({
+        behavior: prefersReducedMotion ? 'auto' : 'smooth',
+        block: 'start',
+      })
+      window.history.replaceState(null, '', item.href)
     }
     setActiveIndex(index)
     item.onClick?.()
@@ -56,7 +66,6 @@ const InternalMenuItem: React.FC<MenuItemProps> = ({
     <a
       href={item.href || '#'}
       onClick={handleClick}
-      data-swup-link
       className="relative flex-none cursor-pointer whitespace-nowrap rounded-full px-3 py-1.5 text-center text-[12px] font-semibold transition-colors duration-300 sm:px-5 sm:py-2 sm:text-sm"
     >
       {isActive && (
